@@ -18,7 +18,9 @@ A real-time SOC (Security Operations Center) dashboard for monitoring security e
 ## ✨ Features
 
 - **🗺️ Live Branch Network Map** — Interactive map of India showing all branch offices with real-time status indicators and log flow visualization
-- **🤖 AI-Powered Analysis** — Claude AI integration for automated incident triage, risk assessment, and plain-English briefings
+- **🤖 AI-Powered Plain-Language Analysis** — Google Gemini AI integration for automated alert explanations, daily briefings, and log batch summaries designed for small offices without a security team
+- **📥 Real Network Traffic Log Scanner** — Upload or paste `.log`, `.csv`, `.txt`, or `.json` firewall/router/auth logs to automatically flag port scans, unusual outbound connections, and brute-force login attempts
+- **☁️ Firebase Sync & Auth** — Connected to Firebase Auth & Firestore (`src/firebase.js`) with automatic local persistence fallback
 - **🔗 Blockchain Log Verification** — Every log write and action is anchored on a private blockchain for tamper-evident audit trails
 - **📊 Smart Incident Grouping** — Raw log lines are automatically grouped into actionable incidents with ML-generated risk scores
 - **🔍 Cross-Branch Correlation** — Detects similar attack patterns appearing across multiple branches simultaneously
@@ -49,7 +51,7 @@ A real-time SOC (Security Operations Center) dashboard for monitoring security e
 
 - [Node.js](https://nodejs.org/) (v18 or later)
 - [npm](https://www.npmjs.com/) (v9 or later)
-- An [Anthropic API key](https://console.anthropic.com/) (for AI features)
+- A [Google AI Studio (Gemini) API key](https://aistudio.google.com/) (for plain-language AI explanations)
 
 ### Installation
 
@@ -68,9 +70,9 @@ A real-time SOC (Security Operations Center) dashboard for monitoring security e
    ```bash
    cp .env.example .env
    ```
-   Edit `.env` and add your Anthropic API key:
+   Edit `.env` and add your Google AI Studio API key:
    ```
-   VITE_ANTHROPIC_API_KEY=sk-ant-xxxxxxxxxxxxx
+   VITE_GEMINI_API_KEY=your_google_ai_studio_api_key_here
    ```
 
 4. **Start the development server**
@@ -89,6 +91,11 @@ A real-time SOC (Security Operations Center) dashboard for monitoring security e
 CypherLog/
 ├── public/                  # Static assets
 ├── src/
+│   ├── services/
+│   │   └── gemini.js       # Google AI Studio (Gemini) client
+│   ├── utils/
+│   │   └── logAnalyzer.js  # Network traffic log parser & intrusion detector
+│   ├── firebase.js         # Firebase Auth & Firestore persistence
 │   ├── main.jsx            # React entry point
 │   └── App.jsx             # Main dashboard component
 ├── .env.example            # Environment variable template
@@ -107,7 +114,7 @@ CypherLog/
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `VITE_ANTHROPIC_API_KEY` | Yes (for AI) | Anthropic API key for Claude-powered incident analysis and briefings |
+| `VITE_GEMINI_API_KEY` | Yes (for AI) | Google AI Studio API key for Gemini-powered plain-language explanations and briefings |
 | `VITE_FIREBASE_API_KEY` | No | Firebase API key (only for deployment) |
 | `VITE_FIREBASE_PROJECT_ID` | No | Firebase project ID (only for deployment) |
 
@@ -131,7 +138,7 @@ CypherLog/
 - **Build Tool:** Vite 5
 - **Charts:** Recharts
 - **Icons:** Lucide React
-- **AI:** Anthropic Claude API
+- **AI:** Google AI Studio (Gemini Flash)
 - **Hosting:** Firebase Hosting
 - **Fonts:** Inter, JetBrains Mono, Manrope (Google Fonts)
 
